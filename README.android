@@ -1,20 +1,26 @@
 Android fork of intel-vaapi-driver
 ==================================
 
-This is a fork of https://github.com/intel/intel-vaapi-driver (archived), taken at
-tag 2.4.1, with an Android.bp added so it builds as `i965_drv_video` in the
-LineageOS for PC tree (external/intel-vaapi-driver). It is the VA-API driver for
-Intel GPUs from Gen4.5 to Gen9.5 (decode and encode on Gen6 and newer where the
-hardware has the engines). The tree ships it next to iHD_drv_video
-(intel-media-driver, Broadwell and newer); libva tries iHD first and falls back
-to i965 for older GPUs.
+This is a fork of https://github.com/irql-notlessorequal/intel-vaapi-driver, the
+maintained continuation of https://github.com/intel/intel-vaapi-driver (archived)
+that Arch Linux ships as libva-intel-driver. It is taken at tag 2.4.6, with an
+Android.bp added so it builds as `i965_drv_video` in the LineageOS for PC tree
+(external/intel-vaapi-driver). It is the VA-API driver for Intel GPUs from Gen4.5
+to Gen9.5 (decode and encode on Gen6 and newer where the hardware has the
+engines). The tree ships it next to iHD_drv_video (intel-media-driver, Broadwell
+and newer); libva tries iHD first and falls back to i965 for older GPUs.
 
-What differs from upstream 2.4.1:
+What differs from irql 2.4.6:
 
-* Android.bp builds the sources listed in src/meson.build, without X11 and Wayland.
+* Android.bp builds the sources listed in src/meson.build, without X11 and
+  Wayland, for the default generation preset (Gen6 to Gen9, Gen10 off). The
+  ENABLE_GEN*_SUPPORT defines that meson writes to config-meson.h are passed as
+  cflags.
 * android/config_android.h and android/intel_version.h replace what autotools or
   meson generate. src/sysdeps.h includes config_android.h when ANDROID is set.
   The VA-API version (1.22) comes from libva's generated va/va_version.h.
+* HAVE_HYBRID_CODEC is not defined: the hybrid VP9 decoder (hybrid_drv_video.so
+  from intel-hybrid-driver, with libcmrt) is not part of the tree.
 * The old Android.mk files are removed.
 
 No upstream source file was changed. The original autotools and meson files are

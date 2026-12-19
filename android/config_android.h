@@ -42,7 +42,7 @@
 #define INTEL_DRIVER_MAJOR_VERSION 2
 
 /* Micro version of the driver */
-#define INTEL_DRIVER_MICRO_VERSION 1
+#define INTEL_DRIVER_MICRO_VERSION 6
 
 /* Minor version of the driver */
 #define INTEL_DRIVER_MINOR_VERSION 4
@@ -61,7 +61,7 @@
 #define PACKAGE "libva-driver-intel"
 
 /* Define to the address where bug reports for this package should be sent. */
-#define PACKAGE_BUGREPORT "haihao.xiang@intel.com"
+#define PACKAGE_BUGREPORT "https://github.com/irql-notlessorequal/intel-vaapi-driver/issues"
 
 /* Define to the full name of this package. */
 #define PACKAGE_NAME "intel_driver"

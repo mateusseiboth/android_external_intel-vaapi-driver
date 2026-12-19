@@ -31,6 +31,6 @@
  * The full version identifier of libva-intel-driver, from a git
  * repository, in string form (suitable for string concatenation).
  */
-#define INTEL_DRIVER_GIT_VERSION "2.4.1-android"
+#define INTEL_DRIVER_GIT_VERSION "2.4.6-android"
 
 #endif /* INTEL_VERSION_H */

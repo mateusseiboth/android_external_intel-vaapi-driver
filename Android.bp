@@ -1,5 +1,6 @@
-// Android build of intel-vaapi-driver 2.4.1 (the i965 VA-API driver for Gen4.5 to Gen9.5).
-// Sources follow src/meson.build with X11 and Wayland off. config_android.h and intel_version.h
+// Android build of intel-vaapi-driver 2.4.6, irql-notlessorequal's maintained fork (the i965 VA-API
+// driver for Gen4.5 to Gen9.5). Sources follow src/meson.build with X11 and Wayland off and the
+// default generation preset (Gen6 to Gen9; Gen10 off, as in meson and autotools). config_android.h and intel_version.h
 // are the autotools output for that setup, kept in android/ (see README.android).
 //
 // libva finds this driver as i965_drv_video.so in VA_DRIVERS_PATH (/vendor/lib64), the same
@@ -13,7 +14,7 @@ license {
     name: "external_intel_vaapi_driver_license",
     visibility: [":__subpackages__"],
     license_kinds: ["SPDX-license-identifier-MIT"],
-    license_text: ["COPYING"],
+    license_text: ["LICENSE"],
 }
 
 cc_library_shared {
@@ -86,14 +87,6 @@ cc_library_shared {
         "src/gen9_hevc_enc_kernels_binary.c",
         "src/gen9_hevc_encoder.c",
         "src/gen9_hevc_enc_utils.c",
-        "src/gen10_encoder_vp8.c",
-        "src/gen10_hcp_common.c",
-        "src/gen10_hevc_enc_kernels_binary.c",
-        "src/gen10_hevc_enc_common.c",
-        "src/gen10_hevc_encoder.c",
-        "src/gen10_huc_common.c",
-        "src/gen10_vdenc_common.c",
-        "src/gen10_vdenc_vp9.c",
     ],
 
     local_include_dirs: [
@@ -110,6 +103,14 @@ cc_library_shared {
     cflags: [
         "-DLINUX",
         "-DPTHREADS",
+        // Generation preset "default" of meson.build and configure.ac. The code checks these with
+        // #if defined(), so a missing one silently drops that generation.
+        "-DENABLE_GEN6_SUPPORT",
+        "-DENABLE_GEN7_SUPPORT",
+        "-DENABLE_GEN75_SUPPORT",
+        "-DENABLE_GEN8_BDW_SUPPORT",
+        "-DENABLE_GEN8_LP_SUPPORT",
+        "-DENABLE_GEN9_SUPPORT",
         "-DVA_DRIVERS_PATH=\"/vendor/lib64\"",
         "-fvisibility=hidden",
         // Upstream code is not warning clean under Android's clang; do not edit it, silence it.
