@@ -636,11 +636,22 @@ intel_update_codec_frame_store_index(
 	}
 
 	/* Build and sort out the list of retired candidates. The resulting
-	   list is ordered by increasing age when they were last used */
+	   list is ordered by increasing age when they were last used.
+
+	   A retired entry forgets its surface ID too. Reference lists are
+	   resolved by looking the picture ID up in this array, and a VA
+	   client that creates and destroys surfaces while decoding (one per
+	   imported dma-buf) gets the ID of a destroyed surface back for a
+	   new one. If the stale entry kept that ID, a reference to the new
+	   surface would resolve to the retired slot when it comes first in
+	   the array, whose address is programmed as 0, and the picture
+	   would be predicted from garbage. */
 	for (i = 0, n = 0; i < num_elements; i++) {
 		if (!(used_refs & (1 << i))) {
 			GenFrameStore * const fs = &frame_store[i];
+			fs->surface_id = VA_INVALID_ID;
 			fs->obj_surface = NULL;
+			fs->frame_store_id = -1;
 			free_refs[n++] = fs;
 		}
 	}
