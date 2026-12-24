@@ -23,5 +23,13 @@ What differs from irql 2.4.6:
   from intel-hybrid-driver, with libcmrt) is not part of the tree.
 * The old Android.mk files are removed.
 
-No upstream source file was changed. The original autotools and meson files are
-kept as they were.
+Source changes on top of irql 2.4.6 (the original autotools and meson files are
+kept as they were):
+
+* DRM PRIME 2 import of composed NV12 surfaces (both planes in one layer), as
+  cros-codecs hands them over (irql's commit).
+* The AVC frame store forgets the surface ID of a retired entry, so a reference
+  never resolves to an empty slot before Haswell (#439, green blocks).
+* vaQuerySurfaceError is set and returns VA_STATUS_ERROR_UNIMPLEMENTED. libva
+  calls the vtable entry without a NULL check, so leaving it unset crashed every
+  caller that asks after a decode, as cros-codecs does (#439).

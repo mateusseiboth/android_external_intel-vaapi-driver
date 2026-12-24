@@ -4806,6 +4806,26 @@ i965_QuerySurfaceStatus(VADriverContextP ctx,
 	return VA_STATUS_SUCCESS;
 }
 
+/*
+ * i965 keeps no per-macroblock decode error report, so it has nothing to
+ * return. libva calls vaQuerySurfaceError through the vtable without a NULL
+ * check, so leaving the entry unset crashes every caller that asks.
+ */
+static VAStatus
+i965_QuerySurfaceError(VADriverContextP ctx,
+					   VASurfaceID render_target,
+					   VAStatus error_status,
+					   void **error_info)       /* out */
+{
+	if (!ctx)
+		return VA_STATUS_ERROR_INVALID_CONTEXT;
+
+	if (error_info)
+		*error_info = NULL;
+
+	return VA_STATUS_ERROR_UNIMPLEMENTED;
+}
+
 static VADisplayAttribute *
 get_display_attribute(VADriverContextP ctx, VADisplayAttribType type)
 {
@@ -7929,6 +7949,7 @@ VA_DRIVER_INIT_FUNC(VADriverContextP ctx)
 	vtable->vaEndPicture = i965_EndPicture;
 	vtable->vaSyncSurface = i965_SyncSurface;
 	vtable->vaQuerySurfaceStatus = i965_QuerySurfaceStatus;
+	vtable->vaQuerySurfaceError = i965_QuerySurfaceError;
 	vtable->vaPutSurface = i965_PutSurface;
 	vtable->vaQueryImageFormats = i965_QueryImageFormats;
 	vtable->vaCreateImage = i965_CreateImage;
